@@ -1,0 +1,20 @@
+# SQLite Database
+financial_ops.db
+financial_ops.db-journal
+
+# Data Files (generated dynamically)
+data/*.csv
+
+# Python caching
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Streamlit configurations (if local-only)
+.streamlit/config.toml
+
+# OS Files
+.DS_Store
+Thumbs.db
