@@ -357,6 +357,21 @@ def get_clean_csv():
 @st.cache_data
 def load_db_data():
     if not os.path.exists(DB_FILE):
+        # Auto-run data generation and ETL pipeline if DB is missing (useful for Streamlit Cloud deployment)
+        try:
+            import subprocess
+            import sys
+            # Generate raw mock data if missing
+            if not os.path.exists("data/invoices.csv") or not os.path.exists("data/transactions.csv"):
+                os.makedirs("data", exist_ok=True)
+                subprocess.run([sys.executable, "src/generate_data.py"], check=True)
+            # Run ETL pipeline to build SQLite database
+            subprocess.run([sys.executable, "src/etl_pipeline.py"], check=True)
+        except Exception as e:
+            st.error(f"Failed to auto-initialize database: {e}")
+            return None
+            
+    if not os.path.exists(DB_FILE):
         return None
     
     conn = sqlite3.connect(DB_FILE)
